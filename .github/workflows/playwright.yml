@@ -84,6 +84,10 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
+      - name: List reporting-labs output       
+        if: always()
+        run: ls -la reporting-labs/ || echo "reporting-labs folder not found"
+
       - name: Upload reporting-labs report
         if: always()
         uses: actions/upload-artifact@v4
