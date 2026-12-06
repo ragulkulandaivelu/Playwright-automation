@@ -83,6 +83,19 @@ jobs:
           path: allure-report/
           if-no-files-found: ignore
           retention-days: 14
+
+      - name: List reporting-labs output       
+        if: always()
+        run: ls -la reporting-labs/ || echo "reporting-labs folder not found"
+
+      - name: Upload reporting-labs report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reporting-labs-report
+          path: reporting-labs/
+          if-no-files-found: warn
+          retention-days: 14
  
       - name: Upload screenshots and test results
         if: always()
